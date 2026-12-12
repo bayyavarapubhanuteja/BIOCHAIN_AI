@@ -5,8 +5,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from data.seed_data import seed_database
-from database import Base, SessionLocal, engine
+from database import ensure_db_initialized
 from routes import (
     aggregation,
     analytics,
@@ -24,12 +23,7 @@ from routes import (
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_database(db)
-    finally:
-        db.close()
+    ensure_db_initialized()
     yield
 
 
