@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-forest-950: #0b2418;
+  --color-forest-900: #113826;
+  --color-forest-800: #184b33;
+  --color-forest-700: #216143;
+  --color-olive-700: #4b6b3c;
+  --color-olive-600: #5d7a42;
+  --color-olive-100: #edf2e7;
+  --color-lime-500: #84cc16;
+  --color-lime-400: #a3e635;
+  --color-surface: #f6f7f4;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f6f7f4;
+  color: #17231b;
+}
+
+/* Leaflet map container polish */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f2ec;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd2c4;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa690;
+}
